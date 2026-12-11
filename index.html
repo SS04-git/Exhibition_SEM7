@@ -56,7 +56,7 @@
       margin: auto 0; padding-bottom: clamp(0px, 4vh, 48px);
       display: flex; flex-direction: column; align-items: center;
     }
-    .kicker { font-family: var(--sans); font-size: clamp(11.5px, 0.9vw, 14px); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 clamp(10px, 1.6vh, 16px); }
+    .kicker { font-family: var(--sans); font-size: clamp(16px, 1.1vw, 18px); letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); margin: 0 0 clamp(10px, 1.6vh, 16px); }
     h1 { font-weight: 400; font-size: clamp(42px, 7vw, 104px); line-height: 1.02; letter-spacing: -0.015em; margin: 0; text-shadow: 0 2px 30px rgba(0, 0, 0, 0.6); text-wrap: balance; }
     .sub { font-style: italic; font-size: clamp(16px, 1.4vw, 22px); line-height: 1.45; color: var(--sand-soft); margin: clamp(10px, 1.6vh, 16px) 0 0; max-width: 30em; text-wrap: balance; text-shadow: 0 1px 14px rgba(0, 0, 0, 0.6); }
 
@@ -75,12 +75,15 @@
     .btn--primary:hover, .btn--primary:focus-visible { background: #fff; border-color: #fff; }
     .btn--ghost { background: rgba(5, 21, 30, 0.35); color: var(--sand); border: 1px solid rgba(237, 231, 216, 0.55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
     .btn--ghost:hover, .btn--ghost:focus-visible { background: rgba(5, 21, 30, 0.6); border-color: var(--sand); }
-    .meta { font-family: var(--sans); font-size: clamp(12.5px, 0.85vw, 14px); color: var(--sand-faint); margin: 14px 0 0; }
+    .meta { font-family: var(--sans); font-size: 16px; color: var(--sand-faint); margin: 14px 0 0; }
 
     .foot { display: flex; flex-direction: column; align-items: center; gap: 6px; }
-    .key { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 13px; color: var(--sand-faint); margin: 0; }
+    .key { display: flex; align-items: center; gap: 10px; font-family: var(--sans); font-size: 16px; color: var(--sand-faint); margin: 0; }
     .key i { width: 110px; height: 3px; border-radius: 2px; background: linear-gradient(to right, #e7b06a, var(--accent)); }
-    .credit { font-family: var(--sans); font-size: 12.5px; color: var(--sand-ghost); margin: 0; letter-spacing: 0.02em; }
+    .credit { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px 14px; font-family: var(--sans); font-size: 16px; color: var(--sand-faint); margin: 0; letter-spacing: 0.02em; }
+    .credit .sep { width: 3px; height: 3px; border-radius: 50%; background: var(--sand-ghost); }
+    .credit a { color: var(--sand); text-decoration: none; border-bottom: 1px solid rgba(237, 231, 216, 0.35); padding: 4px 0 2px; transition: color 0.3s ease, border-color 0.3s ease; }
+    .credit a:hover, .credit a:focus-visible { color: var(--accent); border-color: var(--accent); outline: none; }
 
     /* a gentle rise on arrival */
     .content > *, .foot { animation: rise 1.3s cubic-bezier(.2, .7, .2, 1) both; }
@@ -92,7 +95,7 @@
 
     /* phones: the buttons stack and run the full width, easy to tap */
     @media (max-width: 560px) {
-      .kicker { letter-spacing: 0.1em; font-size: 11px; }
+      .kicker { letter-spacing: 0.08em; font-size: 16px; line-height: 1.5; }
       .actions { flex-direction: column; gap: 10px; }
       .btn { width: 100%; min-height: 54px; }
       .photo img { object-position: 40% 70%; }
@@ -103,7 +106,7 @@
       h1 { font-size: clamp(34px, 9vh, 60px); }
       .actions { margin-top: 18px; flex-direction: row; }
       .btn { width: auto; min-height: 46px; }
-      .foot { display: none; }
+      .key { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       .content > *, .foot { animation: none; }
@@ -132,7 +135,11 @@
 
     <footer class="foot">
       <p class="key"><span>2011</span><i></i><span>2025</span></p>
-      <p class="credit">Sara Saju</p>
+      <nav class="credit" aria-label="About the author">
+        <span>Sara Saju</span><span class="sep" aria-hidden="true"></span>
+        <a href="https://saraportfoliojsv.netlify.app/" target="_blank" rel="noopener">Portfolio ↗</a><span class="sep" aria-hidden="true"></span>
+        <a href="https://www.linkedin.com/in/sara-saju-8573692ba/" target="_blank" rel="noopener">LinkedIn ↗</a>
+      </nav>
     </footer>
   </main>
 
